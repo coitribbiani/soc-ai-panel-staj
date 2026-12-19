@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Sanal ortamlar
+venv/
+.venv/
+env/
+ENV/
+
+# Streamlit yerel ayarlar / gizli anahtarlar
+.streamlit/secrets.toml
+
+# IDE ve işletim sistemi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
