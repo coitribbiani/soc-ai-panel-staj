@@ -1,3 +1,7 @@
 streamlit
 pandas
 Pillow
+requests
+numpy
+scikit-learn
+matplotlib
