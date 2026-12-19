@@ -10,6 +10,9 @@ from PIL import Image
 st.set_page_config(page_title="SOC AI Dashboard", layout="wide", page_icon="🛡️")
 st.title("🛡️ SOC Yapay Zeka Tehdit Analiz Paneli")
 
+# Canlı alarm API adresi ortam değişkeninden okunur (örn. https://<host>/alarms.json)
+ALARMS_API_URL = os.getenv("ALARMS_API_URL", "").strip()
+
 # Veriyi Yükle
 @st.cache_data
 def load_data():
@@ -37,10 +40,16 @@ sekme = st.sidebar.radio("Analiz Menüsü", [
 if sekme == "🚨 Canlı Tehdit Akışı":
     st.subheader("🚨 Canlı Saldırı Bildirimleri")
     
-    # Ngrok üzerinden veriyi çekiyoruz
+    # Canlı alarm uç noktasından veriyi çekiyoruz
     try:
-        response = requests.get("https://autistic-pliable-grueling.ngrok-free.dev/alarms.json", headers={"ngrok-skip-browser-warning": "true"}, timeout=3)
-        if response.status_code == 200:
+        if not ALARMS_API_URL:
+            st.info("Canlı akış için `ALARMS_API_URL` ortam değişkenini tanımlayın.")
+            response = None
+        else:
+            response = requests.get(ALARMS_API_URL, headers={"ngrok-skip-browser-warning": "true"}, timeout=3)
+        if response is None:
+            pass
+        elif response.status_code == 200:
             alarmlar = response.json()
             if alarmlar:
                 for alarm in reversed(alarmlar[-50:]):
@@ -117,8 +126,14 @@ elif sekme == "🌍 Saldırı Haritası":
             return None, None
 
     try:
-        response = requests.get("https://autistic-pliable-grueling.ngrok-free.dev/alarms.json", headers={"ngrok-skip-browser-warning": "true"}, timeout=5)
-        if response.status_code == 200:
+        if not ALARMS_API_URL:
+            st.info("Saldırı haritası için `ALARMS_API_URL` ortam değişkenini tanımlayın.")
+            response = None
+        else:
+            response = requests.get(ALARMS_API_URL, headers={"ngrok-skip-browser-warning": "true"}, timeout=5)
+        if response is None:
+            pass
+        elif response.status_code == 200:
             alarmlar = response.json()
             harita_verisi = []
             islenen_ipler = set()
